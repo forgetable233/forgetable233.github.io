@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
-  <title id="title">个人照片占位图</title>
-  <desc id="desc">用于个人学术主页模板的头像占位图</desc>
-  <rect width="800" height="1000" fill="#eef3ef"/>
-  <circle cx="400" cy="330" r="150" fill="#9fb7ae"/>
-  <path d="M170 820c32-180 150-285 230-285s198 105 230 285" fill="#2f6f68"/>
-  <path d="M235 820h330c-22-115-94-190-165-190s-143 75-165 190z" fill="#ffffff" opacity="0.35"/>
-</svg>

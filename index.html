@@ -1,115 +1,371 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="个人学术主页">
-    <title>你的姓名 | Academic Homepage</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <main class="page">
-      <header class="profile-hero" aria-label="个人简介">
-        <figure class="portrait">
-          <!-- 将 src 替换为你的照片路径，例如 assets/profile.jpg -->
-          <img src="assets/profile-placeholder.svg" alt="你的个人照片">
-        </figure>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chengrui Dong</title>
+  <meta name="description" content="Chengrui Dong is a PhD student at Zhejiang University and Westlake University researching Embodied AI, 3D Vision, and Vision-Language Models (VLMs).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body id="top">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Chengrui Dong</a>
+      <nav aria-label="Primary navigation">
+        <a href="#biography">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-        <section class="intro">
-          <p class="eyebrow">Personal Academic Homepage</p>
-          <h1>你的姓名</h1>
-          <p class="role">博士生 / 硕士生 / 本科生 · 学校或机构名称</p>
-          <p class="bio">
-            在这里用 2-4 句话介绍你的研究方向、学术兴趣和当前工作。例如：我的研究关注
-            人工智能、机器学习与数据挖掘，致力于构建可靠、可解释且可部署的智能系统。
-          </p>
+  <main class="page">
+    <section class="intro section" aria-labelledby="intro-title">
+      <aside class="profile-portrait">
+        <img src="assets/avatar.jpg" width="760" height="760" alt="Chengrui Dong portrait">
+      </aside>
+      <div class="intro-copy">
+        <h1 id="intro-title">Chengrui Dong <span class="native-name" lang="zh-Hans">董承睿</span></h1>
+        <p class="lead">My research focuses on <strong>Embodied AI, 3D vision, and vision-language models</strong>.</p>
+        <p>I am a PhD student jointly at <strong>Zhejiang University</strong> and <strong>Westlake University</strong>, conducting research in the <a href="https://github.com/WU-CVGL" target="_blank" rel="noopener noreferrer">Spatial Intelligence and Robotics Lab</a> advised by <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a>. Previously, I received my B.Eng. degree from the <strong>School of Computer Science, Northwestern Polytechnical University</strong>. My work bridges <strong>3D scene representation and reconstruction</strong>, <strong>interactive world models</strong>, and <strong>vision-language reasoning for embodied intelligence</strong>.</p>
+        <div class="link-row">
+          <a href="mailto:dongchengrui@westlake.edu.cn">Email</a>
+          <a href="https://github.com/forgetable233" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=rWSguOUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <!-- <a href="assets/cv.pdf">CV</a> -->
+        </div>
+      </div>
+    </section>
 
-          <div class="meta-list" aria-label="联系方式">
-            <a href="mailto:your.email@example.com">your.email@example.com</a>
-            <a href="https://github.com/yourname">GitHub</a>
-            <a href="https://scholar.google.com/">Google Scholar</a>
-            <!-- 上传简历后可将 href 替换为 assets/cv.pdf -->
-            <a href="#">CV</a>
+    <section class="section compact-section" id="biography" aria-labelledby="biography-title">
+      <h2 id="biography-title">Research Experience</h2>
+      <div class="experience-list">
+        <article class="experience-item">
+          <div class="logo-frame">
+            <img src="assets/logos/westlake-logo.png" alt="Westlake University logo">
           </div>
-
-          <div class="keywords" aria-label="研究方向">
-            <span>Machine Learning</span>
-            <span>Data Mining</span>
-            <span>Computer Vision</span>
+          <div>
+            <time datetime="2024-09">Sep 2024 - Present</time>
+            <h3>Westlake University, <a href="https://github.com/WU-CVGL" target="_blank" rel="noopener noreferrer">Spatial Intelligence and Robotics Lab</a></h3>
+            <p class="experience-role">PhD Researcher · Advised by <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a></p>
+            <ul>
+              <li>Developing <strong>feed-forward 3D reconstruction</strong> and <strong>scene-centric neural implicit world models</strong> for scalable 3D scene representation and interactive exploration.</li>
+              <li>Exploring <strong>vision-language models (VLMs)</strong> and <strong>3D spatial intelligence</strong> to ground perception, reasoning, and decision-making in embodied agents.</li>
+            </ul>
           </div>
-        </section>
-      </header>
+        </article>
+        <!-- Replace the bracketed placeholders and add the logo before enabling this template.
+        <article class="experience-item">
+          <div class="logo-frame">
+            <img src="assets/logos/company-logo.png" alt="[Company] logo">
+          </div>
+          <div>
+            <time datetime="[YYYY-MM]">[Start month and year]</time> -
+            <time datetime="[YYYY-MM]">[End month and year]</time>
+            <h3>[Company], [Research team]</h3>
+            <p class="experience-role">Research Intern · Mentored by [Mentor name]</p>
+            <ul>
+              <li>[Describe your research contribution.]</li>
+              <li>[Describe a result or outcome.]</li>
+            </ul>
+          </div>
+        </article>
+        -->
+      </div>
 
-      <section class="section" id="education">
-        <div class="section-header">
-          <p class="section-kicker">Education</p>
-          <h2>教育经历</h2>
-        </div>
+      <h2>Education</h2>
+      <div class="career-list">
+        <article class="career-card active">
+          <div class="logo-pair">
+            <div class="logo-frame">
+              <img src="assets/logos/westlake-logo.png" alt="Westlake University logo">
+            </div>
+            <div class="logo-frame">
+              <img src="assets/logos/zju-logo.svg" alt="Zhejiang University logo">
+            </div>
+          </div>
+          <div>
+            <time datetime="2024-09">Sep 2024 - Present</time>
+            <h3>Zhejiang University &amp; Westlake University</h3>
+            <p class="career-role">PhD Student in Computer Science and Technology (Joint Program)</p>
+            <p class="career-mentor">Advisor: <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a> · School of Engineering</p>
+          </div>
+        </article>
+        <article class="career-card inactive">
+          <div class="logo-frame">
+            <img src="assets/logos/nwpu-logo.png" alt="Northwestern Polytechnical University logo">
+          </div>
+          <div>
+            <div class="career-dates"><time datetime="2020-09">Sep 2020</time> - <time datetime="2024-06">Jun 2024</time></div>
+            <h3>Northwestern Polytechnical University</h3>
+            <p class="career-role">B.Eng. in Computer Science and Technology</p>
+            <p class="career-mentor">School of Computer Science</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="timeline">
-          <article class="entry">
-            <div class="entry-time">2023 - 至今</div>
-            <div>
-              <h3>学校名称 · 学位名称</h3>
-              <p>院系 / 专业方向。导师：导师姓名。可补充研究课题、奖学金或主要课程。</p>
+    <section class="section research-section" id="research" aria-labelledby="research-title">
+      <div class="research-heading">
+        <p class="section-index">Research direction</p>
+        <h2 id="research-title">
+          <span>Perceive.</span>
+          <span>Reason.</span>
+          <span>Act.</span>
+        </h2>
+        <p class="research-thesis">Connecting 3D vision, vision-language models, and interactive world representations to build embodied agents that understand and act in the physical world.</p>
+      </div>
+
+      <div class="research-continuum">
+        <div class="research-stages">
+          <article class="research-stage stage-perception">
+            <svg class="world-symbol" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
+              <circle class="symbol-frame" cx="80" cy="80" r="68"/>
+              <path class="symbol-line symbol-soft symbol-draw" pathLength="1" d="M80 35v45L42 102m38-22 38 22M61 46l38 22v45m-38 0V68l38-22M42 80l38 22 38-22"/>
+              <path class="symbol-line symbol-draw" pathLength="1" d="M80 35l38 22v45l-38 23-38-23V57zM42 57l38 22 38-22M80 79v46"/>
+              <circle class="symbol-node" cx="80" cy="35" r="3.5"/>
+              <circle class="symbol-node" cx="42" cy="102" r="3.5"/>
+              <circle class="symbol-node" cx="118" cy="102" r="3.5"/>
+              <circle class="symbol-node symbol-node-core" cx="80" cy="80" r="6.5"/>
+            </svg>
+            <div class="stage-copy">
+              <p class="stage-kicker">Perceive</p>
+              <h3>3D Vision</h3>
+              <p>Feed-forward 3D reconstruction, neural scene representations, and interactive world models.</p>
             </div>
           </article>
 
-          <article class="entry">
-            <div class="entry-time">2019 - 2023</div>
-            <div>
-              <h3>学校名称 · 学位名称</h3>
-              <p>院系 / 专业方向。GPA、荣誉或毕业论文题目可放在这里。</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="experience">
-        <div class="section-header">
-          <p class="section-kicker">Experience</p>
-          <h2>实习经历</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="entry">
-            <div class="entry-time">2025.06 - 2025.09</div>
-            <div>
-              <h3>公司 / 实验室名称 · 岗位名称</h3>
-              <p>简要说明你的职责、技术栈和成果，例如模型优化、数据分析、系统开发或论文实验。</p>
+          <article class="research-stage stage-understanding">
+            <svg class="world-symbol" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
+              <circle class="symbol-frame" cx="80" cy="80" r="68"/>
+              <path class="symbol-line symbol-soft symbol-draw" pathLength="1" d="M36 80l15-12 15 12-15 11zM36 80v13l15 11 15-11V80m-15 11v13M93 72h32v20h-18l-7 6v-6h-7z"/>
+              <path class="symbol-line symbol-draw" pathLength="1" d="M46 63c13-30 53-31 70 0m-10-3 10 3 2-10M114 102c-15 28-52 29-70 0m10 3-10-3-2 10"/>
+              <path class="symbol-line symbol-soft symbol-draw" pathLength="1" d="M60 80h37m5-3h14m-10 9h10"/>
+              <circle class="symbol-node symbol-node-core" cx="51" cy="80" r="6.5"/>
+              <circle class="symbol-node" cx="109" cy="82" r="3.5"/>
+            </svg>
+            <div class="stage-copy">
+              <p class="stage-kicker">Reason</p>
+              <h3>Vision-Language Models</h3>
+              <p>Bridging 3D visual perception with multimodal language understanding and spatial reasoning.</p>
             </div>
           </article>
 
-          <article class="entry">
-            <div class="entry-time">2024.07 - 2024.10</div>
-            <div>
-              <h3>公司 / 实验室名称 · 岗位名称</h3>
-              <p>突出可量化结果或代表性贡献，例如提升指标、完成模块、参与项目交付。</p>
+          <article class="research-stage stage-interaction">
+            <svg class="world-symbol" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
+              <circle class="symbol-frame" cx="80" cy="80" r="68"/>
+              <path class="symbol-line symbol-soft symbol-draw" pathLength="1" d="M36 96l44 18 44-18-44-18zM58 87l44 18M102 87l-44 18"/>
+              <path class="symbol-line symbol-draw" pathLength="1" d="M46 96c10-20 22-16 34-16s24-4 34-26m-11 2 11-2 1 11"/>
+              <circle class="symbol-node" cx="46" cy="96" r="4"/>
+              <circle class="symbol-node symbol-node-core" cx="80" cy="80" r="6.5"/>
+              <circle class="symbol-node" cx="114" cy="54" r="4"/>
+            </svg>
+            <div class="stage-copy">
+              <p class="stage-kicker">Act</p>
+              <h3>Embodied AI</h3>
+              <p>Spatial intelligence and closed-loop world interaction for agents in real-world 3D environments.</p>
             </div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="publications">
-        <div class="section-header">
-          <p class="section-kicker">Publications</p>
-          <h2>发表文章</h2>
+    <section class="section compact-section" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <div class="news-list">
+        <article>
+          <time datetime="2026-06">Jun 2026</time>
+          <p><strong>NeuWorld</strong> (<em>Walking in the Implicit</em>) was accepted to <strong>ECCV 2026</strong>.</p>
+        </article>
+        <article>
+          <time datetime="2026-06">Jun 2026</time>
+          <p><strong>Event3R</strong> was accepted to <strong>IROS 2026</strong>.</p>
+        </article>
+        <article>
+          <time datetime="2025-04">Apr 2025</time>
+          <p><strong>IncEventGS</strong> was selected as a <strong>CVPR 2025 Highlight</strong>.</p>
+        </article>
+        <article>
+          <time datetime="2025-03">Mar 2025</time>
+          <p><strong>VicaSplat</strong> was released on arXiv with code, project page, and pretrained weights.</p>
+        </article>
+        <article>
+          <time datetime="2024-09">Sep 2024</time>
+          <p>Started my PhD journey at <strong>Zhejiang University &amp; Westlake University</strong>, advised by <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="section-title with-note">
+        <h2 id="publications-title">Selected Publications</h2>
+      </div>
+
+      <div class="publication-list">
+        <article class="paper" id="paper-neuworld">
+          <div class="media-thumb">
+            <img src="assets/teasers/neuworld.png" alt="NeuWorld teaser" loading="lazy" decoding="async">
+          </div>
+          <div class="paper-body">
+            <div class="paper-tags">
+              <span class="paper-tag paper-tag-topic">World Model</span>
+              <span class="paper-tag paper-tag-venue">ECCV 2026</span>
+            </div>
+            <h3>Walking in the Implicit: Interactive World Exploration via Neural Scene Representation</h3>
+            <p class="authors"><a href="https://lizhiqi49.github.io/" target="_blank" rel="noopener noreferrer">Zhiqi Li</a>, <span class="me">Chengrui Dong</span>, <a href="https://github.com/duzh11" target="_blank" rel="noopener noreferrer">Zhenhua Du</a>, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, <a href="https://wswdx.github.io/" target="_blank" rel="noopener noreferrer">Dongxu Wei</a>, <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a><sup>†</sup></p>
+            <p>A scene-centric interactive world exploration paradigm that replaces growing video-latent trajectories with a fixed-length, renderable Neural Implicit Scene state for long-horizon consistency.</p>
+            <div class="paper-links">
+              <a href="https://lizhiqi49.github.io/NeuWorld/" target="_blank" rel="noopener noreferrer">Project</a>
+              <a href="https://arxiv.org/abs/2606.30045" target="_blank" rel="noopener noreferrer">ArXiv</a>
+              <a href="https://github.com/WU-CVGL/NeuWorld" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-event3r">
+          <div class="media-thumb">
+            <img src="assets/teasers/event3r.png" alt="Event3R teaser" loading="lazy" decoding="async">
+          </div>
+          <div class="paper-body">
+            <div class="paper-tags">
+              <span class="paper-tag paper-tag-topic">3D Reconstruction</span>
+              <span class="paper-tag paper-tag-venue">IROS 2026</span>
+            </div>
+            <h3>Event3R: Asynchronous-to-Global 3D Reconstruction from Event Camera via Spatial-Temporal Feature Aggregation</h3>
+            <p class="authors">Jian Huang, Haotian Shen, Xinhao Lou, <span class="me">Chengrui Dong</span>, <a href="https://akawincent.github.io/" target="_blank" rel="noopener noreferrer">Wenpu Li</a>, <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a><sup>†</sup></p>
+            <p>A feed-forward framework that directly maps asynchronous event streams to globally consistent 3D point clouds via spatial-temporal voxel feature aggregation and Masked Bin Modeling.</p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2607.15727" target="_blank" rel="noopener noreferrer">ArXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-vicasplat">
+          <div class="media-thumb">
+            <img src="assets/teasers/vicasplat.jpg" alt="VicaSplat teaser" loading="lazy" decoding="async">
+          </div>
+          <div class="paper-body">
+            <div class="paper-tags">
+              <span class="paper-tag paper-tag-topic">3D Reconstruction</span>
+              <span class="paper-tag paper-tag-venue">arXiv 2025</span>
+            </div>
+            <h3>VicaSplat: A Single Run is All You Need for 3D Gaussian Splatting and Camera Estimation from Unposed Video Frames</h3>
+            <p class="authors"><a href="https://lizhiqi49.github.io/" target="_blank" rel="noopener noreferrer">Zhiqi Li</a>, <span class="me">Chengrui Dong</span>, Yiming Chen, <a href="https://github.com/Dylan-Hzc" target="_blank" rel="noopener noreferrer">Zhangchi Huang</a>, <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a><sup>†</sup></p>
+            <p>A single-pass transformer framework for joint 3D Gaussian Splatting reconstruction and camera pose estimation from unposed video frames with strong cross-dataset generalization.</p>
+            <div class="paper-links">
+              <a href="https://lizhiqi49.github.io/VicaSplat/" target="_blank" rel="noopener noreferrer">Project</a>
+              <a href="https://arxiv.org/abs/2503.10286" target="_blank" rel="noopener noreferrer">ArXiv</a>
+              <a href="https://github.com/WU-CVGL/VicaSplat" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-inceventgs">
+          <div class="media-thumb">
+            <img src="assets/teasers/inceventgs.png" alt="IncEventGS teaser" loading="lazy" decoding="async">
+          </div>
+          <div class="paper-body">
+            <div class="paper-tags">
+              <span class="paper-tag paper-tag-topic">3D Reconstruction</span>
+              <span class="paper-tag paper-tag-venue">CVPR 2025</span>
+              <span class="paper-tag paper-tag-award">Highlight</span>
+            </div>
+            <h3>IncEventGS: Pose-Free Gaussian Splatting from a Single Event Camera</h3>
+            <p class="authors">Jian Huang, <span class="me">Chengrui Dong</span>, <a href="https://github.com/mian-zhi" target="_blank" rel="noopener noreferrer">Xuanhua Chen</a>, <a href="https://ethliup.github.io/" target="_blank" rel="noopener noreferrer">Peidong Liu</a><sup>†</sup></p>
+            <p>An incremental pose-free 3D Gaussian Splatting SLAM framework that jointly reconstructs 3D scenes and continuous camera trajectories directly from a single event camera.</p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2410.08107" target="_blank" rel="noopener noreferrer">ArXiv</a>
+              <a href="https://github.com/WU-CVGL/IncEventGS" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section two-column" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div>
+        <p>I am open to research discussions and collaborations on embodied AI, 3D computer vision, interactive world models, and vision-language models.</p>
+        <div class="contact-links">
+          <a href="mailto:dongchengrui@westlake.edu.cn">dongchengrui@westlake.edu.cn</a>
+          <a href="https://github.com/forgetable233" target="_blank" rel="noopener noreferrer">github.com/forgetable233</a>
+          <a href="https://scholar.google.com/citations?user=rWSguOUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <ol class="publications">
-          <li>
-            <strong>你的姓名</strong>, 合作者姓名. 论文标题示例.
-            <em>Conference or Journal Name</em>, 2026.
-            <a href="#">Paper</a>
-            <a href="#">Code</a>
-          </li>
-          <li>
-            <strong>你的姓名</strong>, 合作者姓名. 论文标题示例.
-            <em>Conference or Journal Name</em>, 2025.
-            <a href="#">PDF</a>
-          </li>
-        </ol>
-      </section>
-    </main>
-  </body>
+  <footer class="footer">
+    <span>Chengrui Dong</span>
+    <span>Last updated December 2026</span>
+  </footer>
+
+  <script>
+    const researchSection = document.getElementById("research");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      const researchObserver = new IntersectionObserver(([entry], observer) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.disconnect();
+        }
+      }, { threshold: 0.24 });
+
+      researchSection.classList.add("research-can-animate");
+      researchObserver.observe(researchSection);
+    }
+
+    const root = document.documentElement;
+    const header = document.querySelector(".site-header");
+    const navSections = [...header.querySelectorAll("nav a")].map((link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    }));
+    let signalFrame = null;
+
+    function updatePageSignals() {
+      const scrollableHeight = root.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const probe = Math.max(header.offsetHeight + 24, Math.min(window.innerHeight * 0.32, 240));
+      let activeLink = null;
+
+      for (const { link, section } of navSections) {
+        if (section.getBoundingClientRect().top <= probe) {
+          activeLink = link;
+        }
+      }
+
+      if (scrollableHeight > 0 && window.scrollY >= scrollableHeight - 4) {
+        activeLink = navSections.at(-1).link;
+      }
+
+      root.style.setProperty("--scroll-progress", Math.min(Math.max(progress, 0), 1));
+      for (const { link } of navSections) {
+        const isActive = link === activeLink;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+      signalFrame = null;
+    }
+
+    function requestPageSignalUpdate() {
+      if (signalFrame === null) {
+        signalFrame = window.requestAnimationFrame(updatePageSignals);
+      }
+    }
+
+    window.addEventListener("scroll", requestPageSignalUpdate, { passive: true });
+    window.addEventListener("resize", requestPageSignalUpdate);
+    window.addEventListener("pageshow", requestPageSignalUpdate);
+    requestPageSignalUpdate();
+  </script>
+</body>
 </html>
