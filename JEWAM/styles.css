@@ -132,6 +132,7 @@ button { font: inherit; color: inherit; }
   transform: translateY(-1px); box-shadow: var(--shadow-md); text-decoration: none;
 }
 .btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.btn-emoji { font-size: 1.05em; line-height: 1; display: inline-flex; align-items: center; flex: none; }
 .btn-code { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 .btn-hf { background: var(--amber-soft); color: #92400e; border-color: rgba(217, 119, 6, 0.28); }
 .btn-ms { background: var(--violet-soft); color: #4c1d95; border-color: rgba(98, 74, 255, 0.26); }
