@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JEWAM · Learning to Drive from the Future, Planning Trajectories in One Forward Pass | ICLR 2027</title>
-  <meta name="description" content="JEWAM learns from future video features during training and plans a four-second driving trajectory from a single front camera in one forward pass.">
+  <meta name="description" content="JEWAM: ICLR 2027 project page featuring teaser, pipeline, benchmark results, and qualitative visualizations.">
   <meta name="citation_title" content="Learning to Drive from the Future, Planning Trajectories in One Forward Pass">
   <meta name="citation_author" content="Dong, Chengrui">
   <meta name="citation_author" content="Xu, Qi">
@@ -15,418 +15,330 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
-  <a class="skip" href="#abstract">Skip to abstract</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>JEWAM</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#results">Results</a>
+        <a href="#visualizations">Visualizations</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="wrap">
-    <section id="overview" aria-labelledby="paper-title">
-      <header class="paper-header">
-        <h1 id="paper-title">Learning to Drive from the Future, <span>Planning Trajectories in One Forward Pass</span></h1>
-        <p class="venue">ICLR 2027</p>
-        <p class="authors">
-          <span><a href="https://forgetable233.github.io/">Chengrui Dong</a><sup>1,2,3,*</sup>,</span>
-          <span><a href="https://insomniaaac.github.io/" target="_blank" rel="noopener noreferrer">Qi Xu</a><sup>2,*</sup>,</span>
-          <span><a href="https://ethliup.github.io/">Peidong Liu</a><sup>2</sup></span>
-        </p>
-        <p class="affiliations">
-          <span><sup>1</sup> Zhejiang University</span>
-          <span><sup>2</sup> Westlake University</span>
-          <span><sup>3</sup> Afari Intelligent Drive</span>
-        </p>
-        <p class="contact"><span>* Equal contribution</span> <span>{dongchengrui, liupeidong}@westlake.edu.cn,</span> <span>xuqiwhu@whu.edu.cn</span></p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/WU-CVGL/JEWAM" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
-            Code
-          </a>
-          <!-- TODO: replace with arXiv/OpenReview URL when public -->
-          <button class="button" disabled aria-disabled="true">Paper (Coming Soon)</button>
-          <a class="button" href="https://huggingface.co/RestartZero/JEWAM" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>
-            Hugging Face
-          </a>
-          <a class="button" href="https://www.modelscope.cn/models/ReZero0/JEWAM" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>
-            ModelScope
-          </a>
-          <a class="button" href="#bibtex">BibTeX</a>
-        </div>
-      </header>
+    <!-- Overview & Teaser -->
+    <section id="overview" class="hero" aria-labelledby="paper-title">
+      <span class="venue-pill">ICLR 2027</span>
+      <h1 id="paper-title">Learning to Drive from the Future,<span class="sub">Planning Trajectories in One Forward Pass</span></h1>
+      <p class="authors">
+        <span><a href="https://forgetable233.github.io/">Chengrui Dong</a><sup>1,2,3,&#42;</sup>,</span>
+        <span><a href="https://insomniaaac.github.io/" target="_blank" rel="noopener noreferrer">Qi Xu</a><sup>2,&#42;</sup>,</span>
+        <span><a href="https://ethliup.github.io/">Peidong Liu</a><sup>2</sup></span>
+      </p>
+      <p class="affiliations">
+        <span><sup>1</sup> Zhejiang University</span>
+        <span><sup>2</sup> Westlake University</span>
+        <span><sup>3</sup> Afari Intelligent Drive</span>
+      </p>
+      <p class="contact">
+        <span>&#42; Equal contribution</span>
+        <span>{dongchengrui, liupeidong}@westlake.edu.cn, xuqiwhu@whu.edu.cn</span>
+      </p>
 
-      <figure>
-        <button data-lightbox aria-label="Enlarge JEWAM overview">
-          <img src="./assets/teaser.png" width="2600" height="1112" fetchpriority="high" alt="The joint predictor learns from five encoder configurations. The one-pass planner scores 39.86 on NavHard, and the V-JEPA similarity map isolates the target car.">
+      <div class="actions">
+        <a class="btn btn-code" href="https://github.com/WU-CVGL/JEWAM" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          Code
+        </a>
+        <button class="btn" disabled aria-disabled="true">Paper (Coming Soon)</button>
+        <a class="btn btn-hf" href="https://huggingface.co/RestartZero/JEWAM" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>
+          Hugging Face
+        </a>
+        <a class="btn btn-ms" href="https://www.modelscope.cn/models/ReZero0/JEWAM" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>
+          ModelScope
+        </a>
+        <a class="btn btn-bib" href="#bibtex">BibTeX</a>
+      </div>
+
+      <div class="kpis" aria-label="Headline results">
+        <div class="kpi kpi-accent">
+          <div class="kpi-value">90.98</div>
+          <div class="kpi-label">NAVSIM v2 NavTest</div>
+          <div class="kpi-sub">EPDMS ↑</div>
+        </div>
+        <div class="kpi kpi-accent">
+          <div class="kpi-value">39.86</div>
+          <div class="kpi-label">NAVSIM v2 NavHard</div>
+          <div class="kpi-sub">EPDMS ↑</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">92.08</div>
+          <div class="kpi-label">NAVSIM v1 NavTest</div>
+          <div class="kpi-sub">PDMS ↑</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">77.95</div>
+          <div class="kpi-label">Bench2Drive (220)</div>
+          <div class="kpi-sub">Driving Score ↑</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">24.56 ms</div>
+          <div class="kpi-label">One-Pass Latency</div>
+          <div class="kpi-sub">Batch 32 · Action Only</div>
+        </div>
+      </div>
+
+      <figure class="card">
+        <button class="img-btn" data-lightbox aria-label="Enlarge JEWAM teaser">
+          <img src="./assets/teaser.png" width="2600" height="1112" fetchpriority="high" alt="JEWAM overview, one-pass planning efficiency, and visual representation comparison.">
         </button>
-        <figcaption><strong>JEWAM overview.</strong> <b>(a)</b> JEWAM jointly predicts future features and trajectories to compare five visual representations. <b>(b)</b> Future features supervise training. At deployment, the action path predicts the full trajectory in one pass at lower cost than the tested iterative predictors. <b>(c)</b> V-JEPA shows more distinct spatial responses to the target vehicle in the cosine similarity maps, consistent with its stronger planning results.</figcaption>
+        <figcaption><strong>Teaser.</strong> Overview, single-pass planning vs. iterative predictors, and visual representation comparison.</figcaption>
       </figure>
     </section>
 
-    <nav class="contents" aria-label="Paper sections">
-      <a href="#abstract">Abstract</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#ablations">Ablations</a>
-      <a href="#visualizations">Visualizations</a>
-      <a href="#bibtex">BibTeX</a>
-    </nav>
-
-    <section id="abstract" aria-labelledby="abstract-title">
-      <h2 id="abstract-title">Abstract</h2>
-      <div class="prose">
-        <p>World–action models (WAMs) enrich autonomous-driving policies with future-state supervision, yet it remains unclear which future representations best support action learning and whether their benefits require future rollout or iterative action generation. We introduce JEWAM, a Joint-Embedding World–Action Model for joint future-state and action learning, and use this framework to evaluate different visual representations.</p>
-        <p>Comparisons of features from ViT, MAE, CroCo v2, DINOv3, and V-JEPA under a shared interface show that representation choice substantially affects planning. V-JEPA's predictive video features achieve the strongest planning results among the evaluated representations, motivating their adoption in the final model.</p>
-        <p>We further show that future-state supervision improves action learning while its benefits are retained with single-pass, action-only inference. Direct full-horizon prediction outperforms the tested iterative variants at lower inference cost, supporting effective world–action learning without future rollout or iterative denoising at deployment. Using only front-view camera observations, JEWAM achieves 90.98 EPDMS on NAVSIM v2 NavTest and 39.8 on NavHard.</p>
+    <!-- Pipeline -->
+    <section id="pipeline" class="module" aria-labelledby="pipeline-title">
+      <div class="section-head">
+        <h2 id="pipeline-title" class="section-title"><span class="section-tag">01</span> Pipeline</h2>
+        <p class="section-hint">Click any figure to zoom</p>
       </div>
-      <h3>Core findings</h3>
-      <ul class="takeaways">
-        <li><strong>Visual representation.</strong> With action-only inference, V-JEPA 2.1 ViT-L scores 38.55 NavHard EPDMS, 4.12 points above DINOv3 (34.43). MAE scores 33.19, CroCo v2 scores 31.87, and ViT scores 28.23.</li>
-        <li><strong>Future supervision.</strong> Adding the EMA future-state branch raises NavHard EPDMS from 33.19 to 39.86 (+6.67). With future queries removed at deployment, the model scores 90.98 on NavTest and 39.86 on NavHard.</li>
-        <li><strong>Single-pass planning.</strong> The feed-forward predictor (FF) scores 39.86 NavHard EPDMS in 34.36 ms. Across 5–25 denoising steps, the DiT variants reach at most 38.05 (FD) and 27.43 (DD).</li>
-      </ul>
-    </section>
-
-    <section id="method" aria-labelledby="method-title">
-      <h2 id="method-title">Method</h2>
-      <figure>
-        <button data-lightbox aria-label="Enlarge training framework">
-          <img src="./assets/pipeline.png" width="2560" height="663" fetchpriority="low" alt="The teacher encodes the training clip and the student encodes historical observations. The Action Expert feeds the Latent Expert. The predictor learns from future-feature and trajectory L1 losses.">
+      <figure class="card">
+        <button class="img-btn" data-lightbox aria-label="Enlarge training pipeline">
+          <img src="./assets/pipeline.png" width="2560" height="663" fetchpriority="low" alt="JEWAM joint training pipeline with teacher/student encoders and joint predictor.">
         </button>
-        <figcaption><strong>JEWAM's joint training framework.</strong> The student encoder supplies historical context, the EMA teacher constructs stopped-gradient future-state targets, and the MoT predictor learns future representations and full-horizon actions. At deployment, the teacher and future-state prediction branch are removed and the action path predicts the complete trajectory in one forward pass.</figcaption>
+        <figcaption><strong>Framework.</strong> Joint training with future-feature and trajectory supervision; action-only single-pass inference at deployment.</figcaption>
       </figure>
-      <div class="method-text prose">
-        <p><strong>Prediction task.</strong> Given four front-view frames (2 Hz, 240 × 320) and the current ego state, JEWAM predicts eight bird’s-eye view (BEV) poses <code>(x, y, ψ)</code> over four seconds. Training also predicts the future visual representation.</p>
-        <dl class="equations">
-          <dt>Training</dt>
-          <dd>(ẑ<sup>fut</sup>, â<sub>n+1:n+m</sub>) = M<sub>Θ</sub>(z<sup>hist</sup>, e<sub>n</sub>)</dd>
-          <dt>Deployment</dt>
-          <dd>â<sub>n+1:n+m</sub> = M<sup>a</sup><sub>Θ</sub>(z<sup>hist</sup>, e<sub>n</sub>)</dd>
-        </dl>
-        <p><strong>Student and teacher encoders.</strong> V-JEPA 2.1 ViT-G/16 applies causal attention over two-frame tubelets. Four history frames yield two latent steps, and eight future frames yield four. The student sees only the history. An exponential moving average (EMA) teacher with momentum 0.99925 encodes the full clip and supplies stop-gradient future targets.</p>
-        <p><strong>Asymmetric attention.</strong> The Latent Expert and Action Expert share attention within each Mixture-of-Transformers (MoT) block. Future-state queries can attend to actions. A mask blocks action queries from reading future-state tokens, so the planner can omit the future branch at deployment.</p>
-        <p><strong>Position encoding and loss.</strong> Latent tokens use 3D rotary positional encoding (RoPE) over time, height, and width. Action queries use 2D RoPE over latent time and the action index within each tubelet. End-to-end training sums the L1 errors for future features and BEV poses, <code>L<sub>JEWAM</sub> = L<sub>l</sub> + L<sub>a</sub></code>.</p>
-      </div>
     </section>
 
-    <section id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Benchmark Results</h2>
-      <div role="tablist" aria-label="Benchmark">
-        <button role="tab" id="tab-v2" aria-controls="navtest" aria-selected="true">NAVSIM v2 NavTest</button>
-        <button role="tab" id="tab-hard" aria-controls="navhard" aria-selected="false" tabindex="-1">NAVSIM v2 NavHard</button>
-        <button role="tab" id="tab-v1" aria-controls="v1" aria-selected="false" tabindex="-1">NAVSIM v1 NavTest</button>
-        <button role="tab" id="tab-b2d" aria-controls="bench" aria-selected="false" tabindex="-1">Bench2Drive (220 routes)</button>
+    <!-- Results -->
+    <section id="results" class="module" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title" class="section-title"><span class="section-tag">02</span> Results</h2>
+        <p class="section-hint">Single front-view camera · Action-only inference</p>
       </div>
-      <div role="tabpanel" id="navtest" aria-labelledby="tab-v2">
-        <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v2 NavTest scores (%)">
-          <table>
-            <caption class="sr-only">NAVSIM v2 NavTest scores (%)</caption>
-            <thead>
-              <tr><th scope="col">Method</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">DDC ↑</th><th scope="col">TLC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">LK ↑</th><th scope="col">HC ↑</th><th scope="col">EC ↑</th><th scope="col">EPDMS ↑</th></tr>
-            </thead>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="11"><span>Traditional E2E Planners</span></th></tr>
-              <tr><th scope="row">TransFuser</th><td>96.90</td><td>89.90</td><td>97.80</td><td>99.70</td><td>87.10</td><td>95.40</td><td>92.70</td><td>98.30</td><td>87.20</td><td>76.70</td></tr>
-              <tr><th scope="row">DiffusionDrive</th><td>98.20</td><td>95.90</td><td>99.40</td><td>99.80</td><td>87.50</td><td>97.30</td><td>96.80</td><td>98.30</td><td>87.70</td><td>84.50</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="11"><span>VLA-based Planners</span></th></tr>
-              <tr><th scope="row">ReCogDrive*</th><td>98.30</td><td>95.20</td><td>99.50</td><td>99.80</td><td>87.10</td><td>97.50</td><td>96.60</td><td>98.30</td><td>86.50</td><td>83.60</td></tr>
-              <tr><th scope="row">SGDrive</th><td>98.60</td><td>94.30</td><td>99.50</td><td>99.90</td><td>86.00</td><td>97.90</td><td>96.10</td><td>98.30</td><td>85.90</td><td>86.20</td></tr>
-              <tr><th scope="row">DriveFine*</th><td>98.70</td><td>97.30</td><td>99.50</td><td>99.80</td><td>88.70</td><td>97.80</td><td>97.70</td><td>98.40</td><td>83.80</td><td>89.70</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="11"><span>World-model / WAM-based Planners</span></th></tr>
-              <tr><th scope="row">DriveVLA-W0</th><td>98.50</td><td>99.10</td><td>98.00</td><td>99.70</td><td>86.40</td><td>98.10</td><td>93.20</td><td>97.90</td><td>58.90</td><td>86.10</td></tr>
-              <tr><th scope="row">DriveLaW</th><td>98.70</td><td>96.90</td><td>99.60</td><td>99.80</td><td>87.50</td><td>98.30</td><td>97.60</td><td>98.40</td><td>77.40</td><td>88.80</td></tr>
-              <tr><th scope="row">Latent-WAM</th><td>98.10</td><td>97.30</td><td>99.60</td><td>99.80</td><td>87.70</td><td>97.30</td><td>97.60</td><td>98.10</td><td>87.30</td><td>89.30</td></tr>
-              <tr><th scope="row">DriveWAM</th><td>98.30</td><td>98.10</td><td>99.70</td><td>99.80</td><td>88.00</td><td>97.60</td><td>98.10</td><td>98.40</td><td>88.90</td><td>90.50</td></tr>
-              <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>99.20</td><td>98.10</td><td>99.70</td><td>99.90</td><td>87.10</td><td>98.80</td><td>97.90</td><td>98.30</td><td>83.50</td><td>90.98</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">* denotes reinforcement-learning training. JEWAM uses a single front-view camera and action-only inference. Its 90.98 EPDMS ranks first among the methods in this comparison.</p>
-      </div>
-      <div role="tabpanel" id="navhard" aria-labelledby="tab-hard" hidden>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v2 NavHard two-stage scores (%)">
-          <table>
-            <caption class="sr-only">NAVSIM v2 NavHard two-stage scores (%)</caption>
-            <thead>
-              <tr><th scope="col">Method</th><th scope="col">Stage</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">DDC ↑</th><th scope="col">TLC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">LK ↑</th><th scope="col">HC ↑</th><th scope="col">EC ↑</th><th scope="col">S. ↑</th><th scope="col">EPDMS ↑</th></tr>
-            </thead>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="13"><span>Traditional E2E Planners</span></th></tr>
-              <tr><th scope="row" rowspan="2">TransFuser</th><th scope="row">S1</th><td>96.20</td><td>79.50</td><td>99.10</td><td>99.50</td><td>84.10</td><td>95.10</td><td>94.20</td><td>97.50</td><td>79.10</td><td>—</td><td rowspan="2">23.10</td></tr>
-              <tr><th scope="row">S2</th><td>77.70</td><td>70.20</td><td>84.20</td><td>98.00</td><td>85.10</td><td>75.60</td><td>45.40</td><td>95.70</td><td>75.90</td><td>—</td></tr>
-              <tr><th scope="row" rowspan="2">DiffusionDrive</th><th scope="row">S1</th><td>96.80</td><td>86.00</td><td>98.80</td><td>99.30</td><td>84.00</td><td>95.80</td><td>96.70</td><td>97.60</td><td>79.60</td><td>—</td><td rowspan="2">27.50</td></tr>
-              <tr><th scope="row">S2</th><td>80.10</td><td>72.80</td><td>84.40</td><td>98.40</td><td>85.90</td><td>76.60</td><td>46.40</td><td>96.30</td><td>72.80</td><td>—</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="13"><span>VLA-based Planners</span></th></tr>
-              <tr><th scope="row" rowspan="2">SGDrive</th><th scope="row">S1</th><td>95.80</td><td>87.60</td><td>97.80</td><td>99.80</td><td>84.40</td><td>94.70</td><td>92.90</td><td>97.80</td><td>28.90</td><td>—</td><td rowspan="2">25.50</td></tr>
-              <tr><th scope="row">S2</th><td>79.40</td><td>65.40</td><td>79.10</td><td>98.90</td><td>88.90</td><td>75.30</td><td>42.70</td><td>96.40</td><td>29.60</td><td>—</td></tr>
-              <tr><th scope="row" rowspan="2">ReCogDrive</th><th scope="row">S1</th><td>96.40</td><td>78.90</td><td>98.70</td><td>99.80</td><td>82.60</td><td>95.60</td><td>94.40</td><td>97.60</td><td>74.20</td><td>—</td><td rowspan="2">25.70</td></tr>
-              <tr><th scope="row">S2</th><td>80.20</td><td>65.00</td><td>82.40</td><td>98.70</td><td>85.20</td><td>76.90</td><td>43.80</td><td>96.60</td><td>71.80</td><td>—</td></tr>
-              <tr><th scope="row" rowspan="2">DriveFine</th><th scope="row">S1</th><td>97.60</td><td>90.00</td><td>99.10</td><td>99.30</td><td>84.90</td><td>96.70</td><td>97.30</td><td>97.60</td><td>72.00</td><td>—</td><td rowspan="2">30.50</td></tr>
-              <tr><th scope="row">S2</th><td>82.10</td><td>71.30</td><td>84.80</td><td>98.40</td><td>88.10</td><td>74.30</td><td>47.20</td><td>96.80</td><td>72.80</td><td>—</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="13"><span>World-model / WAM-based Planners</span></th></tr>
-              <tr><th scope="row" rowspan="2">DriveVLA-W0</th><th scope="row">S1</th><td>96.80</td><td>83.30</td><td>99.00</td><td>99.60</td><td>84.60</td><td>95.30</td><td>96.40</td><td>97.60</td><td>78.20</td><td>—</td><td rowspan="2">24.40</td></tr>
-              <tr><th scope="row">S2</th><td>76.80</td><td>64.30</td><td>79.90</td><td>98.30</td><td>89.20</td><td>75.00</td><td>46.80</td><td>95.80</td><td>53.10</td><td>—</td></tr>
-              <tr><th scope="row" rowspan="2">DriveLaW</th><th scope="row">S1</th><td>97.30</td><td>89.10</td><td>99.20</td><td>99.60</td><td>84.30</td><td>97.10</td><td>96.20</td><td>97.80</td><td>67.60</td><td>—</td><td rowspan="2">30.60</td></tr>
-              <tr><th scope="row">S2</th><td>82.50</td><td>67.60</td><td>83.50</td><td>98.10</td><td>84.80</td><td>78.50</td><td>45.80</td><td>96.40</td><td>57.30</td><td>—</td></tr>
-              <tr><th scope="row" rowspan="2">DriveWAM</th><th scope="row">S1</th><td>97.20</td><td>92.40</td><td>99.70</td><td>99.30</td><td>84.60</td><td>95.80</td><td>98.20</td><td>97.80</td><td>81.30</td><td>81.40</td><td rowspan="2">36.10</td></tr>
-              <tr><th scope="row">S2</th><td>82.20</td><td>76.40</td><td>85.90</td><td>98.30</td><td>87.00</td><td>77.50</td><td>50.40</td><td>95.20</td><td>72.80</td><td>45.20</td></tr>
-              <tr class="highlight"><th scope="row" rowspan="2">JEWAM (Ours)</th><th scope="row">S1</th><td>97.60</td><td>94.90</td><td>99.60</td><td>99.30</td><td>83.80</td><td>97.10</td><td>98.40</td><td>97.80</td><td>77.80</td><td>83.30</td><td rowspan="2">39.86</td></tr>
-              <tr class="highlight"><th scope="row">S2</th><td><strong>85.50</strong></td><td>77.20</td><td><strong>87.70</strong></td><td>98.30</td><td>83.60</td><td><strong>82.80</strong></td><td>48.00</td><td>96.30</td><td>60.50</td><td>46.90</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">S1 evaluates the initial scene. S2 evaluates follow-up scenes near the first-stage endpoint. S. denotes the stage score, and a dash indicates an unreported value.</p>
-        <p class="note"><strong>Two-stage evaluation.</strong> JEWAM’s final EPDMS of 39.86 is 3.76 points above DriveWAM (36.10). In Stage 2, JEWAM scores higher than DriveWAM on no-at-fault collisions (NC 85.50), time to collision (TTC 82.80), and driving-direction compliance (DDC 87.70). It scores lower on ego progress (EP 83.60), lane keeping (LK 48.00), and extended comfort (EC 60.50).</p>
-      </div>
-      <div role="tabpanel" id="v1" aria-labelledby="tab-v1" hidden>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v1 NavTest scores (%)">
-          <table>
-            <caption class="sr-only">NAVSIM v1 NavTest scores (%)</caption>
-            <thead>
-              <tr><th scope="col">Method</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">C ↑</th><th scope="col">PDMS ↑</th></tr>
-            </thead>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="7"><span>Traditional E2E Planners</span></th></tr>
-              <tr><th scope="row">UniAD</th><td>97.80</td><td>91.90</td><td>78.80</td><td>92.90</td><td>100.00</td><td>83.40</td></tr>
-              <tr><th scope="row">TransFuser</th><td>97.70</td><td>92.80</td><td>79.20</td><td>92.80</td><td>100.00</td><td>84.00</td></tr>
-              <tr><th scope="row">WorldRFT</th><td>97.80</td><td>96.80</td><td>81.70</td><td>94.00</td><td>100.00</td><td>87.80</td></tr>
-              <tr><th scope="row">DiffusionDrive</th><td>98.20</td><td>96.20</td><td>82.20</td><td>94.70</td><td>100.00</td><td>88.10</td></tr>
-              <tr><th scope="row">WoTE</th><td>98.50</td><td>96.80</td><td>81.90</td><td>94.90</td><td>99.90</td><td>88.30</td></tr>
-              <tr><th scope="row">SeerDrive</th><td>98.40</td><td>97.00</td><td>83.20</td><td>94.90</td><td>99.90</td><td>88.90</td></tr>
-              <tr><th scope="row">SparseDriveV2</th><td>98.50</td><td>98.40</td><td>88.60</td><td>95.00</td><td>99.90</td><td>92.00</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="7"><span>VLA-based Planners</span></th></tr>
-              <tr><th scope="row">UniWorldVLA</th><td>98.70</td><td>96.70</td><td>83.20</td><td>96.10</td><td>100.00</td><td>89.40</td></tr>
-              <tr><th scope="row">DriveDreamer-Policy</th><td>98.40</td><td>97.10</td><td>83.50</td><td>95.10</td><td>100.00</td><td>89.20</td></tr>
-              <tr><th scope="row">AutoVLA</th><td>98.40</td><td>95.60</td><td>81.90</td><td>98.00</td><td>99.90</td><td>89.10</td></tr>
-              <tr><th scope="row">ReCogDrive</th><td>97.90</td><td>97.30</td><td>87.30</td><td>94.90</td><td>100.00</td><td>90.80</td></tr>
-              <tr><th scope="row">ExploreVLA</th><td>98.80</td><td>98.40</td><td>83.50</td><td>96.50</td><td>99.90</td><td>90.40</td></tr>
-              <tr><th scope="row">SGDrive</th><td>98.60</td><td>97.80</td><td>85.80</td><td>96.20</td><td>100.00</td><td>91.10</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="family"><th scope="rowgroup" colspan="7"><span>World-model / WAM-based Planners</span></th></tr>
-              <tr><th scope="row">Epona</th><td>97.90</td><td>95.10</td><td>80.40</td><td>93.80</td><td>99.90</td><td>86.20</td></tr>
-              <tr><th scope="row">PWM</th><td>98.60</td><td>95.90</td><td>81.80</td><td>95.40</td><td>100.00</td><td>88.10</td></tr>
-              <tr><th scope="row">DriveLaW</th><td>99.00</td><td>97.10</td><td>81.30</td><td>96.70</td><td>100.00</td><td>89.10</td></tr>
-              <tr><th scope="row">DriveWAM</th><td>98.30</td><td>98.10</td><td>84.30</td><td>95.20</td><td>100.00</td><td>90.10</td></tr>
-              <tr><th scope="row">DriveVLA-W0</th><td>98.70</td><td>99.10</td><td>83.30</td><td>95.30</td><td>99.30</td><td>90.20</td></tr>
-              <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>99.20</td><td>98.10</td><td>87.10</td><td>98.80</td><td>99.80</td><td>92.08</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Baselines report published scores under their respective sensor configurations. JEWAM uses a single front-view camera. NAVSIM v1 PDMS and v2 EPDMS use different metrics, so their absolute values are not directly comparable.</p>
-      </div>
-      <div role="tabpanel" id="bench" aria-labelledby="tab-b2d" hidden>
-        <p>We fine-tuned the 1B FF checkpoint for 3,000 steps on 950 Bench2Drive Base clips. With a single front camera in CARLA 0.9.15, JEWAM achieves a driving score of 77.95, a success rate of 49.55%, route completion of 92.86%, and a multi-ability mean of 54.91%. The evaluation includes all 220 routes and all recorded failures.</p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Bench2Drive closed-loop scores on 220 routes">
-          <table>
-            <caption class="sr-only">Bench2Drive closed-loop scores on 220 routes</caption>
-            <thead>
-              <tr><th scope="col">Method</th><th scope="col">DS ↑</th><th scope="col">SR (%) ↑</th><th scope="col">RC (%) ↑</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">UniAD-Tiny</th><td>40.73</td><td>13.18</td><td>—</td></tr>
-              <tr><th scope="row">VAD</th><td>42.35</td><td>15.00</td><td>—</td></tr>
-              <tr><th scope="row">UniAD-Base</th><td>45.81</td><td>16.36</td><td>—</td></tr>
-              <tr><th scope="row">WoTE</th><td>61.71</td><td>31.36</td><td>—</td></tr>
-              <tr><th scope="row">DriveTransformer</th><td>63.46</td><td>35.01</td><td>—</td></tr>
-              <tr><th scope="row">Drive-JEPA</th><td>64.52</td><td>36.82</td><td>—</td></tr>
-              <tr><th scope="row">ReCogDrive</th><td>71.36</td><td>45.45</td><td>—</td></tr>
-              <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>77.95</td><td>49.55</td><td>92.86</td></tr>
-              <tr><th scope="row">AutoVLA</th><td>78.84</td><td>57.73</td><td>—</td></tr>
-              <tr><th scope="row">SparseDriveV2</th><td>89.15</td><td>70.00</td><td>—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">DS measures driving score, SR measures success rate, and RC measures route completion. A dash indicates that the cited table did not report RC. Baseline scores are published figures under differing training data, pretraining, sensor configurations, and auxiliary supervision.</p>
-      </div>
-      <h3>Inference Efficiency</h3>
-      <div class="efficiency">
-        <figure>
-          <button data-lightbox aria-label="Enlarge NavTest efficiency chart">
-            <img src="./assets/navtest_efficiency.svg" width="429" height="291" fetchpriority="low" alt="JEWAM has the highest NavTest v2 EPDMS, shortest amortized latency and smallest deployed model of the five plotted methods. Circle size indicates parameter count.">
-          </button>
-          <figcaption>
-            <strong>NavTest v2 EPDMS vs. Inference Latency &amp; Model Size</strong>
-            Per-sample times are amortized over a batch of 32 on one PPU-ZW810E. JEWAM (1.37B) takes 24.56 ms, DriveWAM (12.63B) 200.59 ms, PWM (1.70B) 391.21 ms, DriveVA (11.40B) 439.45 ms, and DriveLaW (8.06B) 492.94 ms.
-          </figcaption>
-        </figure>
-        <figure>
-          <button data-lightbox aria-label="Enlarge NavHard efficiency chart">
-            <img src="./assets/navhard_efficiency.png" width="2240" height="960" fetchpriority="low" alt="FF achieves 39.86 in 34.36 ms. FD and DD reach their best NavHard scores at 15 steps, with inference time increasing through 25 steps.">
-          </button>
-          <figcaption>
-            <strong>NavHard Planning Quality vs. Denoising Steps &amp; Inference Time</strong>
-            In the separate predictor comparison, FF reaches 39.86 EPDMS in one step (34.36 ms). Both FD and DD take longer across 5–25 steps. Their scores peak at 15 steps, then decline as latency continues to rise.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <section id="ablations" aria-labelledby="ablations-title">
-      <h2 id="ablations-title">Controlled Ablation Studies</h2>
-      <div class="studies">
-        <article class="representations">
-          <h3>Visual Representation Choice</h3>
-          <p>Each 300M-scale encoder supplies both historical features and future targets. Future On and Future Off evaluate the same checkpoint with and without future-state queries.</p>
-          <div class="table-scroll" role="region" tabindex="0" aria-label="Encoder comparison on NAVSIM v2 with and without future queries">
+      <div class="card">
+        <div class="tablist" role="tablist" aria-label="Benchmark">
+          <button role="tab" id="tab-v2" aria-controls="navtest" aria-selected="true">NAVSIM v2 NavTest</button>
+          <button role="tab" id="tab-hard" aria-controls="navhard" aria-selected="false" tabindex="-1">NAVSIM v2 NavHard</button>
+          <button role="tab" id="tab-v1" aria-controls="v1" aria-selected="false" tabindex="-1">NAVSIM v1 NavTest</button>
+          <button role="tab" id="tab-b2d" aria-controls="bench" aria-selected="false" tabindex="-1">Bench2Drive (220)</button>
+        </div>
+
+        <div role="tabpanel" id="navtest" aria-labelledby="tab-v2">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v2 NavTest scores">
             <table>
-              <caption class="sr-only">Encoder comparison on NAVSIM v2 with and without future queries</caption>
+              <caption class="sr-only">NAVSIM v2 NavTest scores</caption>
               <thead>
-                <tr><td></td><th scope="colgroup" colspan="2">Future On</th><th scope="colgroup" colspan="2">Future Off</th></tr>
-                <tr><th scope="col">Encoder</th><th scope="col">NavTest</th><th scope="col">NavHard</th><th scope="col">NavTest</th><th scope="col">NavHard</th></tr>
+                <tr><th scope="col">Method</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">DDC ↑</th><th scope="col">TLC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">LK ↑</th><th scope="col">HC ↑</th><th scope="col">EC ↑</th><th scope="col">EPDMS ↑</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">ViT</th><td>85.49</td><td>28.08</td><td>85.44</td><td>28.23</td></tr>
-                <tr><th scope="row">MAE ViT-L</th><td>87.69</td><td>33.15</td><td>87.68</td><td>33.19</td></tr>
-                <tr><th scope="row">CroCo v2 ViT-L</th><td>86.58</td><td>31.67</td><td>86.59</td><td>31.87</td></tr>
-                <tr><th scope="row">DINOv3 ViT-L</th><td>88.48</td><td>34.04</td><td>88.51</td><td>34.43</td></tr>
-                <tr class="highlight"><th scope="row">V-JEPA-300M ViT-L</th><td>89.44</td><td>38.51</td><td>89.50</td><td>38.55</td></tr>
+                <tr class="family"><th scope="rowgroup" colspan="11">Traditional E2E Planners</th></tr>
+                <tr><th scope="row">TransFuser</th><td>96.90</td><td>89.90</td><td>97.80</td><td>99.70</td><td>87.10</td><td>95.40</td><td>92.70</td><td>98.30</td><td>87.20</td><td>76.70</td></tr>
+                <tr><th scope="row">DiffusionDrive</th><td>98.20</td><td>95.90</td><td>99.40</td><td>99.80</td><td>87.50</td><td>97.30</td><td>96.80</td><td>98.30</td><td>87.70</td><td>84.50</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="11">VLA-based Planners</th></tr>
+                <tr><th scope="row">ReCogDrive*</th><td>98.30</td><td>95.20</td><td>99.50</td><td>99.80</td><td>87.10</td><td>97.50</td><td>96.60</td><td>98.30</td><td>86.50</td><td>83.60</td></tr>
+                <tr><th scope="row">SGDrive</th><td>98.60</td><td>94.30</td><td>99.50</td><td>99.90</td><td>86.00</td><td>97.90</td><td>96.10</td><td>98.30</td><td>85.90</td><td>86.20</td></tr>
+                <tr><th scope="row">DriveFine*</th><td>98.70</td><td>97.30</td><td>99.50</td><td>99.80</td><td>88.70</td><td>97.80</td><td>97.70</td><td>98.40</td><td>83.80</td><td>89.70</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="11">World-model / WAM-based Planners</th></tr>
+                <tr><th scope="row">DriveVLA-W0</th><td>98.50</td><td>99.10</td><td>98.00</td><td>99.70</td><td>86.40</td><td>98.10</td><td>93.20</td><td>97.90</td><td>58.90</td><td>86.10</td></tr>
+                <tr><th scope="row">DriveLaW</th><td>98.70</td><td>96.90</td><td>99.60</td><td>99.80</td><td>87.50</td><td>98.30</td><td>97.60</td><td>98.40</td><td>77.40</td><td>88.80</td></tr>
+                <tr><th scope="row">Latent-WAM</th><td>98.10</td><td>97.30</td><td>99.60</td><td>99.80</td><td>87.70</td><td>97.30</td><td>97.60</td><td>98.10</td><td>87.30</td><td>89.30</td></tr>
+                <tr><th scope="row">DriveWAM</th><td>98.30</td><td>98.10</td><td>99.70</td><td>99.80</td><td>88.00</td><td>97.60</td><td>98.10</td><td>98.40</td><td>88.90</td><td>90.50</td></tr>
+                <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>99.20</td><td>98.10</td><td>99.70</td><td>99.90</td><td>87.10</td><td>98.80</td><td>97.90</td><td>98.30</td><td>83.50</td><td>90.98</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note"><strong>+4.12 NavHard EPDMS.</strong> With action-only inference, V-JEPA-300M scores 38.55 versus 34.43 for DINOv3, the strongest image-pretrained baseline.</p>
-        </article>
-        <article>
-          <h3>Training with Future-State Supervision</h3>
-          <div class="table-scroll" role="region" tabindex="0" aria-label="Training supervision on NavHard">
+          <p class="table-note">* denotes reinforcement-learning training.</p>
+        </div>
+
+        <div role="tabpanel" id="navhard" aria-labelledby="tab-hard" hidden>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v2 NavHard two-stage scores">
             <table>
-              <caption class="sr-only">Training supervision on NavHard</caption>
+              <caption class="sr-only">NAVSIM v2 NavHard two-stage scores</caption>
               <thead>
-                <tr><th scope="col">Training Variant</th><th scope="col">EPDMS ↑</th></tr>
+                <tr><th scope="col">Method</th><th scope="col">Stage</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">DDC ↑</th><th scope="col">TLC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">LK ↑</th><th scope="col">HC ↑</th><th scope="col">EC ↑</th><th scope="col">S. ↑</th><th scope="col">EPDMS ↑</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">w/o Future</th><td>33.19</td></tr>
-                <tr class="highlight"><th scope="row">w/ Future</th><td>39.86</td></tr>
+                <tr class="family"><th scope="rowgroup" colspan="13">Traditional E2E Planners</th></tr>
+                <tr><th scope="row" rowspan="2">TransFuser</th><th scope="row">S1</th><td>96.20</td><td>79.50</td><td>99.10</td><td>99.50</td><td>84.10</td><td>95.10</td><td>94.20</td><td>97.50</td><td>79.10</td><td>—</td><td rowspan="2" class="final-score">23.10</td></tr>
+                <tr><th scope="row">S2</th><td>77.70</td><td>70.20</td><td>84.20</td><td>98.00</td><td>85.10</td><td>75.60</td><td>45.40</td><td>95.70</td><td>75.90</td><td>—</td></tr>
+                <tr><th scope="row" rowspan="2">DiffusionDrive</th><th scope="row">S1</th><td>96.80</td><td>86.00</td><td>98.80</td><td>99.30</td><td>84.00</td><td>95.80</td><td>96.70</td><td>97.60</td><td>79.60</td><td>—</td><td rowspan="2" class="final-score">27.50</td></tr>
+                <tr><th scope="row">S2</th><td>80.10</td><td>72.80</td><td>84.40</td><td>98.40</td><td>85.90</td><td>76.60</td><td>46.40</td><td>96.30</td><td>72.80</td><td>—</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="13">VLA-based Planners</th></tr>
+                <tr><th scope="row" rowspan="2">SGDrive</th><th scope="row">S1</th><td>95.80</td><td>87.60</td><td>97.80</td><td>99.80</td><td>84.40</td><td>94.70</td><td>92.90</td><td>97.80</td><td>28.90</td><td>—</td><td rowspan="2" class="final-score">25.50</td></tr>
+                <tr><th scope="row">S2</th><td>79.40</td><td>65.40</td><td>79.10</td><td>98.90</td><td>88.90</td><td>75.30</td><td>42.70</td><td>96.40</td><td>29.60</td><td>—</td></tr>
+                <tr><th scope="row" rowspan="2">ReCogDrive</th><th scope="row">S1</th><td>96.40</td><td>78.90</td><td>98.70</td><td>99.80</td><td>82.60</td><td>95.60</td><td>94.40</td><td>97.60</td><td>74.20</td><td>—</td><td rowspan="2" class="final-score">25.70</td></tr>
+                <tr><th scope="row">S2</th><td>80.20</td><td>65.00</td><td>82.40</td><td>98.70</td><td>85.20</td><td>76.90</td><td>43.80</td><td>96.60</td><td>71.80</td><td>—</td></tr>
+                <tr><th scope="row" rowspan="2">DriveFine</th><th scope="row">S1</th><td>97.60</td><td>90.00</td><td>99.10</td><td>99.30</td><td>84.90</td><td>96.70</td><td>97.30</td><td>97.60</td><td>72.00</td><td>—</td><td rowspan="2" class="final-score">30.50</td></tr>
+                <tr><th scope="row">S2</th><td>82.10</td><td>71.30</td><td>84.80</td><td>98.40</td><td>88.10</td><td>74.30</td><td>47.20</td><td>96.80</td><td>72.80</td><td>—</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="13">World-model / WAM-based Planners</th></tr>
+                <tr><th scope="row" rowspan="2">DriveVLA-W0</th><th scope="row">S1</th><td>96.80</td><td>83.30</td><td>99.00</td><td>99.60</td><td>84.60</td><td>95.30</td><td>96.40</td><td>97.60</td><td>78.20</td><td>—</td><td rowspan="2" class="final-score">24.40</td></tr>
+                <tr><th scope="row">S2</th><td>76.80</td><td>64.30</td><td>79.90</td><td>98.30</td><td>89.20</td><td>75.00</td><td>46.80</td><td>95.80</td><td>53.10</td><td>—</td></tr>
+                <tr><th scope="row" rowspan="2">DriveLaW</th><th scope="row">S1</th><td>97.30</td><td>89.10</td><td>99.20</td><td>99.60</td><td>84.30</td><td>97.10</td><td>96.20</td><td>97.80</td><td>67.60</td><td>—</td><td rowspan="2" class="final-score">30.60</td></tr>
+                <tr><th scope="row">S2</th><td>82.50</td><td>67.60</td><td>83.50</td><td>98.10</td><td>84.80</td><td>78.50</td><td>45.80</td><td>96.40</td><td>57.30</td><td>—</td></tr>
+                <tr><th scope="row" rowspan="2">DriveWAM</th><th scope="row">S1</th><td>97.20</td><td>92.40</td><td>99.70</td><td>99.30</td><td>84.60</td><td>95.80</td><td>98.20</td><td>97.80</td><td>81.30</td><td>81.40</td><td rowspan="2" class="final-score">36.10</td></tr>
+                <tr><th scope="row">S2</th><td>82.20</td><td>76.40</td><td>85.90</td><td>98.30</td><td>87.00</td><td>77.50</td><td>50.40</td><td>95.20</td><td>72.80</td><td>45.20</td></tr>
+                <tr class="highlight"><th scope="row" rowspan="2">JEWAM (Ours)</th><th scope="row">S1</th><td>97.60</td><td>94.90</td><td>99.60</td><td>99.30</td><td>83.80</td><td>97.10</td><td>98.40</td><td>97.80</td><td>77.80</td><td>83.30</td><td rowspan="2" class="final-score">39.86</td></tr>
+                <tr class="highlight"><th scope="row">S2</th><td>85.50</td><td>77.20</td><td>87.70</td><td>98.30</td><td>83.60</td><td>82.80</td><td>48.00</td><td>96.30</td><td>60.50</td><td>46.90</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note">Both models use action-only inference. Adding future tokens, teacher targets, and the future-state loss together improves NavHard EPDMS by <strong>6.67 points</strong>.</p>
-        </article>
-        <article>
-          <h3>Inference Paths from the Same Checkpoint</h3>
-          <div class="table-scroll" role="region" tabindex="0" aria-label="Inference paths on NAVSIM v2">
+          <p class="table-note">S1: initial scene · S2: follow-up scenes · S.: stage score · —: unreported.</p>
+        </div>
+
+        <div role="tabpanel" id="v1" aria-labelledby="tab-v1" hidden>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v1 NavTest scores">
             <table>
-              <caption class="sr-only">Inference paths on NAVSIM v2</caption>
+              <caption class="sr-only">NAVSIM v1 NavTest scores</caption>
               <thead>
-                <tr><th scope="col">Inference Path</th><th scope="col">NavTest ↑</th><th scope="col">NavHard ↑</th></tr>
+                <tr><th scope="col">Method</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">C ↑</th><th scope="col">PDMS ↑</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Action + future state</th><td>90.89</td><td>39.78</td></tr>
-                <tr class="highlight"><th scope="row">Action only</th><td>90.98</td><td>39.86</td></tr>
+                <tr class="family"><th scope="rowgroup" colspan="7">Traditional E2E Planners</th></tr>
+                <tr><th scope="row">UniAD</th><td>97.80</td><td>91.90</td><td>78.80</td><td>92.90</td><td>100.00</td><td>83.40</td></tr>
+                <tr><th scope="row">TransFuser</th><td>97.70</td><td>92.80</td><td>79.20</td><td>92.80</td><td>100.00</td><td>84.00</td></tr>
+                <tr><th scope="row">WorldRFT</th><td>97.80</td><td>96.80</td><td>81.70</td><td>94.00</td><td>100.00</td><td>87.80</td></tr>
+                <tr><th scope="row">DiffusionDrive</th><td>98.20</td><td>96.20</td><td>82.20</td><td>94.70</td><td>100.00</td><td>88.10</td></tr>
+                <tr><th scope="row">WoTE</th><td>98.50</td><td>96.80</td><td>81.90</td><td>94.90</td><td>99.90</td><td>88.30</td></tr>
+                <tr><th scope="row">SeerDrive</th><td>98.40</td><td>97.00</td><td>83.20</td><td>94.90</td><td>99.90</td><td>88.90</td></tr>
+                <tr><th scope="row">SparseDriveV2</th><td>98.50</td><td>98.40</td><td>88.60</td><td>95.00</td><td>99.90</td><td>92.00</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="7">VLA-based Planners</th></tr>
+                <tr><th scope="row">UniWorldVLA</th><td>98.70</td><td>96.70</td><td>83.20</td><td>96.10</td><td>100.00</td><td>89.40</td></tr>
+                <tr><th scope="row">DriveDreamer-Policy</th><td>98.40</td><td>97.10</td><td>83.50</td><td>95.10</td><td>100.00</td><td>89.20</td></tr>
+                <tr><th scope="row">AutoVLA</th><td>98.40</td><td>95.60</td><td>81.90</td><td>98.00</td><td>99.90</td><td>89.10</td></tr>
+                <tr><th scope="row">ReCogDrive</th><td>97.90</td><td>97.30</td><td>87.30</td><td>94.90</td><td>100.00</td><td>90.80</td></tr>
+                <tr><th scope="row">ExploreVLA</th><td>98.80</td><td>98.40</td><td>83.50</td><td>96.50</td><td>99.90</td><td>90.40</td></tr>
+                <tr><th scope="row">SGDrive</th><td>98.60</td><td>97.80</td><td>85.80</td><td>96.20</td><td>100.00</td><td>91.10</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="family"><th scope="rowgroup" colspan="7">World-model / WAM-based Planners</th></tr>
+                <tr><th scope="row">Epona</th><td>97.90</td><td>95.10</td><td>80.40</td><td>93.80</td><td>99.90</td><td>86.20</td></tr>
+                <tr><th scope="row">PWM</th><td>98.60</td><td>95.90</td><td>81.80</td><td>95.40</td><td>100.00</td><td>88.10</td></tr>
+                <tr><th scope="row">DriveLaW</th><td>99.00</td><td>97.10</td><td>81.30</td><td>96.70</td><td>100.00</td><td>89.10</td></tr>
+                <tr><th scope="row">DriveWAM</th><td>98.30</td><td>98.10</td><td>84.30</td><td>95.20</td><td>100.00</td><td>90.10</td></tr>
+                <tr><th scope="row">DriveVLA-W0</th><td>98.70</td><td>99.10</td><td>83.30</td><td>95.30</td><td>99.30</td><td>90.20</td></tr>
+                <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>99.20</td><td>98.10</td><td>87.10</td><td>98.80</td><td>99.80</td><td>92.08</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note">Removing future queries preserves performance on both v2 splits. On NAVSIM v1 NavTest, PDMS shifts from <strong>92.10 to 92.08</strong>.</p>
-        </article>
-        <article class="predictors">
-          <h3>Feed-Forward vs. DiT Predictors &amp; Denoising-Step Sweep</h3>
-          <div class="sweep">
-            <div>
-              <h4>Predictor variants</h4>
-              <div class="table-scroll" role="region" tabindex="0" aria-label="Predictor variants on NAVSIM v2">
-                <table>
-                  <caption class="sr-only">Predictor variants on NAVSIM v2</caption>
-                  <thead>
-                    <tr><th scope="col">Variant</th><th scope="col">Future-State Predictor</th><th scope="col">Action Predictor</th><th scope="col">NavTest</th><th scope="col">NavHard</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr class="highlight"><th scope="row">FF</th><td>FF</td><td>FF</td><td>90.98</td><td>39.86</td></tr>
-                    <tr><th scope="row">FD</th><td>FF</td><td>DiT</td><td>90.42</td><td>38.05</td></tr>
-                    <tr><th scope="row">DD</th><td>DiT</td><td>DiT</td><td>84.56</td><td>27.43</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="note">FD uses a Diffusion Transformer (DiT) for actions. DD uses DiT for both experts. Each uses 15 denoising steps here, its best setting on NavHard.</p>
-            </div>
-            <div>
-              <h4>NavHard EPDMS by step count</h4>
-              <div class="table-scroll" role="region" tabindex="0" aria-label="Denoising steps and NavHard EPDMS">
-                <table>
-                  <caption class="sr-only">Denoising steps and NavHard EPDMS</caption>
-                  <thead>
-                    <tr><th scope="col">Denoising Steps</th><th scope="col">FD</th><th scope="col">DD</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">5</th><td>36.24</td><td>24.53</td></tr>
-                    <tr><th scope="row">10</th><td>37.71</td><td>26.18</td></tr>
-                    <tr><th scope="row">15</th><td><strong>38.05</strong></td><td><strong>27.43</strong></td></tr>
-                    <tr><th scope="row">20</th><td>37.87</td><td>26.13</td></tr>
-                    <tr><th scope="row">25</th><td>37.35</td><td>26.13</td></tr>
-                    <tr class="highlight"><th scope="row">FF (one pass)</th><td colspan="2">39.86</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          <p class="table-note">Published baseline scores under their respective sensor configurations.</p>
+        </div>
+
+        <div role="tabpanel" id="bench" aria-labelledby="tab-b2d" hidden>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Bench2Drive closed-loop scores on 220 routes">
+            <table>
+              <caption class="sr-only">Bench2Drive closed-loop scores on 220 routes</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">DS ↑</th><th scope="col">SR (%) ↑</th><th scope="col">RC (%) ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">UniAD-Tiny</th><td>40.73</td><td>13.18</td><td>—</td></tr>
+                <tr><th scope="row">VAD</th><td>42.35</td><td>15.00</td><td>—</td></tr>
+                <tr><th scope="row">UniAD-Base</th><td>45.81</td><td>16.36</td><td>—</td></tr>
+                <tr><th scope="row">WoTE</th><td>61.71</td><td>31.36</td><td>—</td></tr>
+                <tr><th scope="row">DriveTransformer</th><td>63.46</td><td>35.01</td><td>—</td></tr>
+                <tr><th scope="row">Drive-JEPA</th><td>64.52</td><td>36.82</td><td>—</td></tr>
+                <tr><th scope="row">ReCogDrive</th><td>71.36</td><td>45.45</td><td>—</td></tr>
+                <tr class="highlight"><th scope="row">JEWAM (Ours)</th><td>77.95</td><td>49.55</td><td>92.86</td></tr>
+                <tr><th scope="row">AutoVLA</th><td>78.84</td><td>57.73</td><td>—</td></tr>
+                <tr><th scope="row">SparseDriveV2</th><td>89.15</td><td>70.00</td><td>—</td></tr>
+              </tbody>
+            </table>
           </div>
-        </article>
+          <p class="table-note">220 routes in CARLA 0.9.15 · Multi-ability mean: 54.91% · —: unreported.</p>
+        </div>
       </div>
-    </section>
 
-    <section id="visualizations" aria-labelledby="visualizations-title">
-      <h2 id="visualizations-title">Visualizations</h2>
-      <div role="tablist" aria-label="Visualization">
-        <button role="tab" id="tab-bev" aria-controls="bev" aria-selected="true">Future states &amp; trajectories</button>
-        <button role="tab" id="tab-pca" aria-controls="pca" aria-selected="false" tabindex="-1">Encoder PCA</button>
-        <button role="tab" id="tab-features" aria-controls="features" aria-selected="false" tabindex="-1">Multi-encoder predictions</button>
-      </div>
-      <div role="tabpanel" id="bev" aria-labelledby="tab-bev">
-        <figure>
-          <button data-lightbox aria-label="Enlarge NavTest scenes and trajectories">
-            <img src="./assets/future_state_navtest.jpg" width="2304" height="1252" fetchpriority="low" alt="Four rows of NavTest driving scenes, each with a starting image, four predicted feature overlays and a bird’s-eye comparison of predicted and recorded paths.">
+      <div class="grid-2">
+        <figure class="card efficiency-card">
+          <button class="img-btn" data-lightbox aria-label="Enlarge NavTest efficiency chart">
+            <img src="./assets/navtest_efficiency.svg" width="429" height="291" fetchpriority="low" alt="NavTest v2 EPDMS versus latency and parameter count.">
           </button>
-          <figcaption><strong>Four NavTest scenes.</strong> Each row starts with the recorded RGB frame at t = 0. We enable the future branch for visualization and overlay single-pass predictions at +1 s to +4 s on recorded frames using one PCA basis per scene. The BEV panels compare predicted ego trajectories with the recorded paths.</figcaption>
+          <figcaption><strong>NavTest v2 Efficiency.</strong> 90.98 EPDMS at 24.56 ms/sample (batch 32, 1.37B deployed).</figcaption>
         </figure>
-      </div>
-      <div role="tabpanel" id="pca" aria-labelledby="tab-pca" hidden>
-        <figure>
-          <button data-lightbox aria-label="Enlarge encoder feature maps">
-            <img src="./assets/future_target_pca.jpg" width="2400" height="960" fetchpriority="low" alt="Three reference images alongside PCA maps from V-JEPA, DINOv3, CroCo v2, MAE, and ViT. V-JEPA separates the road surface from nearby vehicles.">
+        <figure class="card efficiency-card">
+          <button class="img-btn" data-lightbox aria-label="Enlarge NavHard efficiency chart">
+            <img src="./assets/navhard_efficiency.png" width="2240" height="960" fetchpriority="low" alt="NavHard planning quality versus denoising steps and inference time.">
           </button>
-          <figcaption><strong>Encoder features across three scenes.</strong> Principal component analysis (PCA) reveals how each encoder organizes the scene. V-JEPA forms coherent regions over the road and distinct regions around vehicles. These examples illustrate spatial differences without establishing what causes the planning gains.</figcaption>
-        </figure>
-      </div>
-      <div role="tabpanel" id="features" aria-labelledby="tab-features" hidden>
-        <figure>
-          <button data-lightbox aria-label="Enlarge matched future predictions">
-            <img src="./assets/future_target_prediction.jpg" width="2120" height="1830" fetchpriority="low" alt="Recorded RGB frames above five rows of current and predicted features from the same NAVSIM scene. The roadway and nearby vehicles remain distinct in the V-JEPA row.">
-          </button>
-          <figcaption><strong>One scene, five encoders.</strong> The top row shows recorded RGB frames. The remaining rows show current features and predictions at +1 s to +4 s for V-JEPA-300M, DINOv3, CroCo v2, MAE, and ViT. Each model shares one PCA basis and color scale across time. Colors are independent across models.</figcaption>
+          <figcaption><strong>NavHard Efficiency.</strong> One-pass FF (39.86, 34.36 ms) vs. 5–25 denoising steps (FD / DD).</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="bibtex" aria-labelledby="bibtex-title">
-      <div class="citation-heading">
-        <h2 id="bibtex-title">BibTeX</h2>
-        <button id="copy" class="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
-          <span aria-live="polite">Copy BibTeX</span>
-        </button>
+    <!-- Visualizations -->
+    <section id="visualizations" class="module" aria-labelledby="visualizations-title">
+      <div class="section-head">
+        <h2 id="visualizations-title" class="section-title"><span class="section-tag">03</span> Visualizations</h2>
+        <p class="section-hint">Future-state representations &amp; BEV trajectories</p>
       </div>
-      <pre><code id="citation">@inproceedings{dong2027jewam,
+
+      <div class="viz-stack">
+        <figure class="card viz-card">
+          <button class="img-btn" data-lightbox aria-label="Enlarge NavTest scenes and trajectories">
+            <img src="./assets/future_state_navtest.jpg" width="2304" height="1252" fetchpriority="low" alt="Four NavTest driving scenes with predicted future features (+1s to +4s) and BEV trajectories.">
+          </button>
+          <figcaption><strong>NavTest Scenes &amp; Trajectories.</strong> Single-pass future features (+1 s to +4 s) overlaid on RGB with BEV trajectory comparisons.</figcaption>
+        </figure>
+
+        <div class="grid-2 viz-grid" style="margin-top:0">
+          <figure class="card">
+            <button class="img-btn" data-lightbox aria-label="Enlarge encoder PCA comparison">
+              <img src="./assets/future_target_pca.jpg" width="2400" height="960" fetchpriority="low" alt="PCA maps from V-JEPA, DINOv3, CroCo v2, MAE, and ViT across three driving scenes.">
+            </button>
+            <figcaption><strong>Encoder PCA.</strong> Spatial feature structure across V-JEPA, DINOv3, CroCo v2, MAE, and ViT.</figcaption>
+          </figure>
+          <figure class="card">
+            <button class="img-btn" data-lightbox aria-label="Enlarge matched future predictions">
+              <img src="./assets/future_target_prediction.jpg" width="2120" height="1830" fetchpriority="low" alt="Recorded RGB frames and +1s to +4s predicted features across five encoders.">
+            </button>
+            <figcaption><strong>Multi-Encoder Predictions.</strong> Predicted future representations (+1 s to +4 s) on one matched scene.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="module" aria-labelledby="bibtex-title">
+      <div class="card">
+        <div class="bib-head">
+          <h2 id="bibtex-title">BibTeX</h2>
+          <button id="copy" class="btn-copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+            <span aria-live="polite">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre><code id="citation">@inproceedings{dong2027jewam,
   title     = {Learning to Drive from the Future, Planning Trajectories in One Forward Pass},
   author    = {Dong, Chengrui and Xu, Qi and Liu, Peidong},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
 }</code></pre>
-      <h3>Acknowledgments</h3>
-      <p>We thank the teams behind StarVLA, V-JEPA 2.1, NAVSIM, nuPlan, Bench2Drive, and ORION for sharing their code and benchmarks.</p>
+      </div>
     </section>
   </main>
 
   <footer class="wrap">
     <strong>JEWAM · ICLR 2027</strong>
-    <div>
+    <div class="footer-links">
       <a href="https://github.com/WU-CVGL/JEWAM" target="_blank" rel="noopener noreferrer">Code</a>
       <a href="https://huggingface.co/RestartZero/JEWAM" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       <a href="https://www.modelscope.cn/models/ReZero0/JEWAM" target="_blank" rel="noopener noreferrer">ModelScope</a>
-      <a href="https://github.com/WU-CVGL">Spatial Intelligence and Robotics Lab (WU-CVGL)</a>
       <a href="https://forgetable233.github.io/">Chengrui Dong</a>
     </div>
   </footer>
@@ -443,40 +355,32 @@
   </dialog>
 
   <script>
-    function revealHorizontally(item) {
-      const rail = item.parentElement;
-      const box = item.getBoundingClientRect();
-      const bounds = rail.getBoundingClientRect();
-      if (box.left < bounds.left) rail.scrollLeft += box.left - bounds.left - 8;
-      else if (box.right > bounds.right) rail.scrollLeft += box.right - bounds.right + 8;
-    }
-
-    for (const list of document.querySelectorAll('[role="tablist"]')) {
-      const tabs = [...list.children];
-      function selectTab(selected) {
+    for (const list of document.querySelectorAll("[role=\"tablist\"]")) {
+      const tabs = [...list.querySelectorAll("[role=\"tab\"]")];
+      function selectTab(target) {
         for (const tab of tabs) {
-          const current = tab === selected;
-          tab.setAttribute("aria-selected", String(current));
-          tab.tabIndex = current ? 0 : -1;
-          document.getElementById(tab.getAttribute("aria-controls")).hidden = !current;
+          const active = tab === target;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
         }
-        selected.focus({ preventScroll: true });
-        revealHorizontally(selected);
+        target.focus();
       }
-
-      tabs.forEach((tab, i) => {
+      for (const tab of tabs) {
         tab.addEventListener("click", () => selectTab(tab));
         tab.addEventListener("keydown", event => {
+          const i = tabs.indexOf(tab);
           const targets = {
-            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            ArrowLeft: (i - 1 + tabs.length) % tabs.length,
             ArrowRight: (i + 1) % tabs.length,
-            Home: 0, End: tabs.length - 1
+            Home: 0,
+            End: tabs.length - 1,
           };
           if (!Object.hasOwn(targets, event.key)) return;
           event.preventDefault();
           selectTab(tabs[targets[event.key]]);
         });
-      });
+      }
     }
 
     const viewer = document.getElementById("viewer");
@@ -521,43 +425,24 @@
     const copy = document.getElementById("copy");
     const citation = document.getElementById("citation");
     let resetLabel;
-
-    function fallbackCopy(text) {
-      const field = document.createElement("textarea");
-      field.value = text;
-      field.readOnly = true;
-      field.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-      document.body.append(field);
-      try {
-        field.select();
-        return document.execCommand("copy");
-      } catch {
-        return false;
-      } finally {
-        field.remove();
-        copy.focus({ preventScroll: true });
-      }
-    }
-
     copy.addEventListener("click", async () => {
       const text = citation.textContent;
       let copied = true;
       try {
         await navigator.clipboard.writeText(text);
       } catch {
-        copied = fallbackCopy(text);
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.readOnly = true;
+        field.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.append(field);
+        try { field.select(); copied = document.execCommand("copy"); }
+        catch { copied = false; }
+        finally { field.remove(); }
       }
-      if (!copied) {
-        const range = document.createRange();
-        range.selectNodeContents(citation);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      const label = copy.querySelector("span");
-      label.textContent = copied ? "Copied" : "Select Copy";
+      copy.querySelector("span").textContent = copied ? "Copied!" : "Copy manually";
       clearTimeout(resetLabel);
-      resetLabel = setTimeout(() => label.textContent = "Copy BibTeX", 2500);
+      resetLabel = setTimeout(() => copy.querySelector("span").textContent = "Copy BibTeX", 2200);
     });
   </script>
 </body>
