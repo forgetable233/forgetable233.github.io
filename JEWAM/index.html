@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JEWAM · Learning to Drive from the Future, Planning Trajectories in One Forward Pass | ICLR 2027</title>
-  <meta name="description" content="JEWAM: ICLR 2027 project page featuring teaser, pipeline, benchmark results, and qualitative visualizations.">
+  <meta name="description" content="JEWAM: ICLR 2027 project page featuring abstract, teaser, pipeline, benchmark results, and qualitative visualizations.">
   <meta name="citation_title" content="Learning to Drive from the Future, Planning Trajectories in One Forward Pass">
   <meta name="citation_author" content="Dong, Chengrui">
   <meta name="citation_author" content="Xu, Qi">
@@ -20,6 +20,7 @@
       <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>JEWAM</a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#overview">Overview</a>
+        <a href="#abstract">Abstract</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#results">Results</a>
         <a href="#visualizations">Visualizations</a>
@@ -101,10 +102,20 @@
       </figure>
     </section>
 
+    <!-- Abstract -->
+    <section id="abstract" class="module" aria-labelledby="abstract-title">
+      <div class="section-head">
+        <h2 id="abstract-title" class="section-title"><span class="section-tag">01</span> Abstract</h2>
+      </div>
+      <div class="card abstract-card">
+        <p>World–action models (WAMs) enrich autonomous-driving policies with future-state supervision, yet it remains unclear which future representations best support action learning and whether their benefits require future rollout or iterative action generation. We introduce <strong>JEWAM</strong>, a Joint-Embedding World–Action Model for joint future-state and action learning, and use this framework to evaluate different visual representations. Comparisons of features from ViT, MAE, CroCo v2, DINOv3, and V-JEPA under a shared interface show that representation choice substantially affects planning. V-JEPA&#39;s predictive video features achieve the strongest planning results among the evaluated representations, motivating their adoption in the final model. We further show that future-state supervision improves action learning while its benefits are retained with single-pass, action-only inference. Direct full-horizon prediction outperforms the tested iterative variants at lower inference cost, supporting effective world–action learning without future rollout or iterative denoising at deployment. Using only front-view camera observations, JEWAM achieves <strong>90.98 EPDMS</strong> on NAVSIM v2 NavTest and <strong>39.86</strong> on NavHard.</p>
+      </div>
+    </section>
+
     <!-- Pipeline -->
     <section id="pipeline" class="module" aria-labelledby="pipeline-title">
       <div class="section-head">
-        <h2 id="pipeline-title" class="section-title"><span class="section-tag">01</span> Pipeline</h2>
+        <h2 id="pipeline-title" class="section-title"><span class="section-tag">02</span> Pipeline</h2>
         <p class="section-hint">Click any figure to zoom</p>
       </div>
       <figure class="card">
@@ -118,7 +129,7 @@
     <!-- Results -->
     <section id="results" class="module" aria-labelledby="results-title">
       <div class="section-head">
-        <h2 id="results-title" class="section-title"><span class="section-tag">02</span> Results</h2>
+        <h2 id="results-title" class="section-title"><span class="section-tag">03</span> Results</h2>
         <p class="section-hint">Single front-view camera · Action-only inference</p>
       </div>
 
@@ -284,7 +295,7 @@
     <!-- Visualizations -->
     <section id="visualizations" class="module" aria-labelledby="visualizations-title">
       <div class="section-head">
-        <h2 id="visualizations-title" class="section-title"><span class="section-tag">03</span> Visualizations</h2>
+        <h2 id="visualizations-title" class="section-title"><span class="section-tag">04</span> Visualizations</h2>
         <p class="section-hint">Future-state representations &amp; BEV trajectories</p>
       </div>
 
